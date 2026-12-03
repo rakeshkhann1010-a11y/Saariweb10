@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudathi Style - Sarees & Bangles Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-serif-display { font-family: 'Playfair Display', serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .snap-x-mandatory { scroll-snap-type: x mandatory; }
+        .snap-center { scroll-snap-align: center; }
+    </style>
+</head>
+<body class="bg-stone-50 text-gray-800 flex flex-col min-h-screen">
+
+    <!-- Top Announcement Bar -->
+    <div id="top-bar" class="bg-rose-800 text-white text-xs py-2 px-3 text-center font-medium tracking-wide">
+        ✨ Free Shipping on Prepaid Orders | Direct From Surat & Jaipur ✨
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="#" onclick="filterCategory('All'); return false;" class="flex items-center gap-2">
+                <span id="site-title" class="font-serif-display text-2xl font-bold text-rose-800 tracking-tight">SUDATHI STYLE</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-700">
+                <button onclick="filterCategory('All')" class="hover:text-rose-700 transition">All Collection</button>
+                <button onclick="filterCategory('Saree')" class="hover:text-rose-700 transition">Sarees</button>
+                <button onclick="filterCategory('Bangles')" class="hover:text-rose-700 transition">Bangles</button>
+            </nav>
+
+            <!-- Cart Icon -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleCart()" class="relative p-2.5 rounded-full bg-rose-50 text-rose-800 hover:bg-rose-100 transition">
+                    <i class="fas fa-shopping-bag text-lg"></i>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-rose-700 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Category Filter Tabs (Mobile & Desktop) -->
+        <div class="max-w-6xl mx-auto px-4 pb-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <button onclick="filterCategory('All')" id="tab-All" class="cat-tab active px-4 py-1.5 rounded-full text-xs font-semibold bg-rose-800 text-white whitespace-nowrap transition">All Collection</button>
+            <button onclick="filterCategory('Saree')" id="tab-Saree" class="cat-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 whitespace-nowrap transition">Sarees</button>
+            <button onclick="filterCategory('Bangles')" id="tab-Bangles" class="cat-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 whitespace-nowrap transition">Bangles</button>
+        </div>
+    </header>
+
+    <!-- Hero Banner & Description -->
+    <section class="max-w-6xl mx-auto w-full px-4 pt-5 pb-2">
+        <div id="hero-banner" class="bg-gradient-to-r from-rose-900 via-rose-800 to-pink-800 rounded-2xl p-6 text-white shadow-md relative overflow-hidden">
+            <div class="relative z-10 max-w-xl">
+                <span class="inline-block bg-white/20 text-white text-[11px] font-semibold px-3 py-1 rounded-full mb-2 uppercase tracking-wider">New Festive Arrivals</span>
+                <h1 class="font-serif-display text-2xl sm:text-3xl font-bold mb-2">Exquisite Silk Sarees & Designer Bangles</h1>
+                <p id="site-desc" class="text-rose-100 text-xs sm:text-sm leading-relaxed">
+                    Discover authentic Banarasi, Kanjivaram, Georgette Sarees and handcrafted Bridal Bangles at wholesale prices. Swipe product photos to view every detail!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Product Grid -->
+    <main class="max-w-6xl mx-auto w-full px-4 py-5 flex-1">
+        <div class="flex items-center justify-between mb-4">
+            <h2 id="collection-heading" class="font-serif-display text-lg sm:text-xl font-bold text-gray-900">All Collection</h2>
+            <span id="product-count" class="text-xs text-gray-500 font-medium">Loading...</span>
+        </div>
+
+        <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+            <!-- Products injected here -->
+        </div>
+    </main>
+
+    <!-- Floating Action Buttons (WhatsApp & Call) -->
+    <div id="floating-buttons" class="fixed bottom-5 right-4 z-30 flex flex-col gap-3">
+        <a id="float-call" href="tel:+919876543210" class="w-12 h-12 rounded-full bg-blue-600 text-white shadow-lg flex items-center justify-center hover:scale-105 transition" title="Call Us">
+            <i class="fas fa-phone-alt text-lg"></i>
+        </a>
+        <a id="float-wa" href="https://wa.me/919876543210" target="_blank" class="w-12 h-12 rounded-full bg-green-500 text-white shadow-lg flex items-center justify-center hover:scale-105 transition" title="Chat on WhatsApp">
+            <i class="fab fa-whatsapp text-2xl"></i>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 mt-10 pt-8 pb-6 text-xs">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-6 border-b border-gray-800 pb-6">
+            <div>
+                <h3 id="footer-brand" class="font-serif-display text-lg font-bold text-white mb-2">SUDATHI STYLE</h3>
+                <p id="footer-text" class="text-gray-400 leading-relaxed">
+                    Your trusted destination for premium ethnic sarees and traditional bangles delivered across India.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-semibold text-white uppercase tracking-wider mb-2">Contact & Store</h4>
+                <p class="mb-1"><i class="fas fa-map-marker-alt mr-2 text-rose-400"></i><span id="footer-address">Ring Road, Textile Market, Surat, Gujarat</span></p>
+                <p class="mb-1"><i class="fas fa-phone mr-2 text-rose-400"></i><span id="footer-phone">+91 9876543210</span></p>
+                <p><i class="fas fa-envelope mr-2 text-rose-400"></i><span id="footer-email">support@sudathistyle.com</span></p>
+            </div>
+            <div>
+                <h4 class="font-semibold text-white uppercase tracking-wider mb-2">Quick Links</h4>
+                <div class="flex flex-col gap-1.5">
+                    <a id="footer-insta" href="https://instagram.com" target="_blank" class="hover:text-white transition"><i class="fab fa-instagram mr-1.5 text-pink-400"></i>Follow on Instagram</a>
+                    <button onclick="openPolicyModal()" class="text-left hover:text-white transition"><i class="fas fa-shield-alt mr-1.5 text-rose-400"></i>Privacy Policy & Terms</button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-4 pt-4 flex flex-col sm:flex-row items-center justify-between text-gray-500">
+            <!-- Stealth Admin Trigger: Click '2026' to open Admin Login -->
+            <p>© <span onclick="openAdminGate()" class="cursor-default select-none">2026</span> All Rights Reserved.</p>
+            <p class="mt-1 sm:mt-0">Crafted with elegance for Indian Heritage</p>
+        </div>
+    </footer>
+
+    <!-- Product Quick View & Photo Swipe Modal -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-3">
+        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+            <div class="relative bg-gray-100 aspect-[4/5] max-h-[55vh] w-full">
+                <div id="modal-slider" class="flex overflow-x-auto snap-x-mandatory no-scrollbar w-full h-full">
+                    <!-- Swipeable images injected here -->
+                </div>
+                <button onclick="closeProductModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div id="slider-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 bg-black/40 px-2.5 py-1 rounded-full"></div>
+                <span class="absolute bottom-3 right-3 bg-black/50 text-white text-[10px] px-2 py-0.5 rounded-full"><i class="fas fa-hand-pointer mr-1"></i>Swipe Photos</span>
+            </div>
+            <div class="p-5 overflow-y-auto">
+                <span id="modal-cat" class="text-[11px] font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full"></span>
+                <h3 id="modal-title" class="font-serif-display text-xl font-bold text-gray-900 mt-1.5"></h3>
+                <div class="flex items-baseline gap-2 mt-1">
+                    <span id="modal-price" class="text-xl font-bold text-rose-800"></span>
+                    <span id="modal-mrp" class="text-sm text-gray-400 line-through"></span>
+                </div>
+                <p id="modal-desc" class="text-xs text-gray-600 mt-2 leading-relaxed"></p>
+                <button id="modal-add-btn" class="mt-4 w-full bg-rose-800 hover:bg-rose-900 text-white font-semibold py-3 rounded-xl shadow transition flex items-center justify-center gap-2">
+                    <i class="fas fa-shopping-bag"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart & WhatsApp Checkout Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex justify-end">
+        <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+            <div class="p-4 border-b flex items-center justify-between bg-rose-50">
+                <h3 class="font-serif-display text-lg font-bold text-rose-900"><i class="fas fa-shopping-bag mr-2"></i>Your Shopping Bag</h3>
+                <button onclick="toggleCart()" class="w-8 h-8 rounded-full bg-white text-gray-600 flex items-center justify-center shadow-xs"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3">
+                <!-- Cart items here -->
+            </div>
+
+            <div class="p-4 border-t bg-gray-50 space-y-3 max-h-[55vh] overflow-y-auto">
+                <!-- Customer Address Form (Admin Toggleable) -->
+                <div id="customer-form-box" class="space-y-2 bg-white p-3 rounded-xl border border-gray-200">
+                    <p class="text-xs font-bold text-gray-700 uppercase">Delivery Address</p>
+                    <input type="text" id="cust-name" placeholder="Full Name *" class="w-full text-xs p-2.5 border rounded-lg focus:outline-none focus:border-rose-600">
+                    <input type="tel" id="cust-phone" placeholder="Mobile Number *" class="w-full text-xs p-2.5 border rounded-lg focus:outline-none focus:border-rose-600">
+                    <textarea id="cust-address" rows="2" placeholder="Complete Address with Pincode *" class="w-full text-xs p-2.5 border rounded-lg focus:outline-none focus:border-rose-600"></textarea>
+                </div>
+
+                <!-- Payment Method (COD Admin Toggleable) -->
+                <div id="cod-box" class="flex items-center gap-4 bg-white p-2.5 rounded-xl border border-gray-200 text-xs">
+                    <span class="font-semibold text-gray-700">Payment:</span>
+                    <label class="flex items-center gap-1.5 cursor-pointer">
+                        <input type="radio" name="paymode" value="Cash on Delivery (COD)" checked class="accent-rose-700"> COD
+                    </label>
+                    <label class="flex items-center gap-1.5 cursor-pointer">
+                        <input type="radio" name="paymode" value="Online / UPI" class="accent-rose-700"> Online / UPI
+                    </label>
+                </div>
+
+                <div class="flex justify-between items-center text-sm font-bold text-gray-900 pt-1">
+                    <span>Total Amount:</span>
+                    <span id="cart-total" class="text-lg text-rose-800">₹0</span>
+                </div>
+
+                <button onclick="checkoutWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-xl shadow-md flex items-center justify-center gap-2 transition">
+                    <i class="fab fa-whatsapp text-xl"></i> Order Now on WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div id="policy-modal" class="fixed inset-0 z-50 hidden bg-black/70 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 max-h-[80vh] flex flex-col">
+            <div class="flex justify-between items-center border-b pb-3 mb-3">
+                <h3 class="font-serif-display text-lg font-bold text-gray-900">Privacy Policy & Terms</h3>
+                <button onclick="closePolicyModal()" class="text-gray-500 hover:text-black"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="policy-content" class="text-xs text-gray-600 leading-relaxed overflow-y-auto whitespace-pre-line"></div>
+        </div>
+    </div>
+
+    <!-- Hidden Admin Panel Modal -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="bg-gray-900 text-white px-5 py-3.5 flex items-center justify-between">
+                <h3 class="font-bold text-sm sm:text-base flex items-center gap-2"><i class="fas fa-user-shield text-rose-400"></i> Store Control Panel</h3>
+                <button onclick="closeAdminModal()" class="text-gray-400 hover:text-white"><i class="fas fa-times text-lg"></i></button>
+            </div>
+
+            <!-- Admin Login View -->
+            <div id="admin-login-view" class="p-6 max-w-sm mx-auto w-full my-auto space-y-4">
+                <div class="text-center">
+                    <h4 class="font-bold text-lg text-gray-900">Admin Verification</h4>
+                    <p class="text-xs text-gray-500">Enter your Admin ID & Password</p>
+                </div>
+                <input type="text" id="admin-email" placeholder="Admin ID" class="w-full text-sm p-3 border rounded-xl">
+                <input type="password" id="admin-pass" placeholder="Admin Password" class="w-full text-sm p-3 border rounded-xl">
+                <button onclick="loginAdmin()" class="w-full bg-rose-800 hover:bg-rose-900 text-white font-semibold py-3 rounded-xl transition">Sign In</button>
+            </div>
+
+            <!-- Admin Dashboard View -->
+            <div id="admin-dashboard-view" class="hidden flex-1 flex flex-col overflow-hidden">
+                <!-- Admin Tabs -->
+                <div class="flex border-b bg-gray-50 text-xs font-semibold">
+                    <button onclick="switchAdminTab('products')" id="atab-products" class="flex-1 py-3 border-b-2 border-rose-800 text-rose-800">Manage Products</button>
+                    <button onclick="switchAdminTab('settings')" id="atab-settings" class="flex-1 py-3 text-gray-500">Store Settings & Rules</button>
+                    <button onclick="logoutAdmin()" class="px-4 py-3 text-red-600 hover:bg-red-50"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+
+                <!-- Tab 1: Products Management -->
+                <div id="aview-products" class="p-4 overflow-y-auto space-y-5 flex-1">
+                    <form id="product-form" class="bg-gray-50 p-4 rounded-xl border space-y-3">
+                        <div class="flex justify-between items-center">
+                            <h4 id="form-heading" class="font-bold text-sm text-gray-800">Add New Product</h4>
+                            <button type="button" onclick="resetProductForm()" id="cancel-edit-btn" class="hidden text-xs text-rose-700 underline">Cancel Edit</button>
+                        </div>
+                        <input type="hidden" id="edit-prod-id">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="p-title" placeholder="Product Name (e.g. Banarasi Silk Saree)" required class="text-xs p-2.5 border rounded-lg bg-white">
+                            <select id="p-cat" class="text-xs p-2.5 border rounded-lg bg-white">
+                                <option value="Saree">Saree</option>
+                                <option value="Bangles">Bangles</option>
+                            </select>
+                            <input type="number" id="p-price" placeholder="Selling Price (₹)" required class="text-xs p-2.5 border rounded-lg bg-white">
+                            <input type="number" id="p-mrp" placeholder="Original MRP (₹)" class="text-xs p-2.5 border rounded-lg bg-white">
+                        </div>
+                        <textarea id="p-desc" rows="2" placeholder="Fabric / Bangle Size & Details" class="w-full text-xs p-2.5 border rounded-lg bg-white"></textarea>
+
+                        <!-- Dual Photo Input: URLs + Auto-Compressed Direct Upload -->
+                        <div class="space-y-2 bg-white p-3 rounded-lg border">
+                            <label class="block text-xs font-semibold text-gray-700">Photos (Multiple for Swipe Slider):</label>
+                            <input type="text" id="p-urls" placeholder="Paste Image URLs separated by comma (url1, url2)" class="w-full text-xs p-2 border rounded-lg">
+                            <div class="flex items-center gap-2">
+                                <label class="cursor-pointer bg-rose-50 text-rose-800 border border-rose-200 px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-rose-100">
+                                    <i class="fas fa-camera mr-1"></i> Upload from Phone
+                                    <input type="file" id="p-files" accept="image/*" multiple class="hidden" onchange="handleImageUpload(event)">
+                                </label>
+                                <span id="upload-status" class="text-[11px] text-gray-500">Auto-compressed (Zero storage bloat)</span>
+                            </div>
+                            <div id="preview-strip" class="flex gap-2 overflow-x-auto pt-1"></div>
+                        </div>
+
+                        <button type="submit" id="save-prod-btn" class="w-full bg-rose-800 hover:bg-rose-900 text-white font-semibold py-2.5 rounded-xl text-xs transition">Save Product</button>
+                    </form>
+
+                    <!-- Existing Products List -->
+                    <div>
+                        <h4 class="font-bold text-xs uppercase text-gray-500 mb-2">All Live Products</h4>
+                        <div id="admin-prod-list" class="space-y-2"></div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Store Settings & Feature Toggles -->
+                <div id="aview-settings" class="hidden p-4 overflow-y-auto space-y-4 flex-1 text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="font-semibold block mb-1">Header Brand Name</label>
+                            <input type="text" id="set-title" class="w-full p-2.5 border rounded-lg">
+                        </div>
+                        <div>
+                            <label class="font-semibold block mb-1">Store Color Theme</label>
+                            <select id="set-theme" class="w-full p-2.5 border rounded-lg">
+                                <option value="rose">Royal Maroon / Rose (Sudathi)</option>
+                                <option value="emerald">Emerald Green</option>
+                                <option value="purple">Royal Purple</option>
+                                <option value="amber">Festive Gold / Amber</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="font-semibold block mb-1">Top Announcement Banner</label>
+                            <input type="text" id="set-topbar" class="w-full p-2.5 border rounded-lg">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="font-semibold block mb-1">Store Hero Description</label>
+                            <textarea id="set-desc" rows="2" class="w-full p-2.5 border rounded-lg"></textarea>
+                        </div>
+                        <div>
+                            <label class="font-semibold block mb-1">WhatsApp Order Number (with 91)</label>
+                            <input type="text" id="set-wa" placeholder="919876543210" class="w-full p-2.5 border rounded-lg">
+                        </div>
+                        <div>
+                            <label class="font-semibold block mb-1">Call Button Number</label>
+                            <input type="text" id="set-phone" placeholder="+919876543210" class="w-full p-2.5 border rounded-lg">
+                        </div>
+                        <div>
+                            <label class="font-semibold block mb-1">Support Gmail ID</label>
+                            <input type="email" id="set-email" class="w-full p-2.5 border rounded-lg">
+                        </div>
+                        <div>
+                            <label class="font-semibold block mb-1">Instagram Profile URL</label>
+                            <input type="url" id="set-insta" class="w-full p-2.5 border rounded-lg">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="font-semibold block mb-1">Store Address</label>
+                            <input type="text" id="set-address" class="w-full p-2.5 border rounded-lg">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="font-semibold block mb-1">Footer Description</label>
+                            <textarea id="set-footer" rows="2" class="w-full p-2.5 border rounded-lg"></textarea>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="font-semibold block mb-1">Privacy Policy Text</label>
+                            <textarea id="set-policy" rows="3" class="w-full p-2.5 border rounded-lg"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Feature ON / OFF Toggles -->
+                    <div class="bg-gray-50 p-3.5 rounded-xl border grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="flex items-center justify-between bg-white p-2.5 rounded-lg border cursor-pointer">
+                            <span class="font-semibold">Customer Address Form</span>
+                            <input type="checkbox" id="tog-address" class="w-4 h-4 accent-rose-700">
+                        </label>
+                        <label class="flex items-center justify-between bg-white p-2.5 rounded-lg border cursor-pointer">
+                            <span class="font-semibold">Cash on Delivery (COD)</span>
+                            <input type="checkbox" id="tog-cod" class="w-4 h-4 accent-rose-700">
+                        </label>
+                        <label class="flex items-center justify-between bg-white p-2.5 rounded-lg border cursor-pointer">
+                            <span class="font-semibold">Floating WhatsApp Button</span>
+                            <input type="checkbox" id="tog-wa" class="w-4 h-4 accent-rose-700">
+                        </label>
+                        <label class="flex items-center justify-between bg-white p-2.5 rounded-lg border cursor-pointer">
+                            <span class="font-semibold">Floating Call Button</span>
+                            <input type="checkbox" id="tog-call" class="w-4 h-4 accent-rose-700">
+                        </label>
+                    </div>
+
+                    <button onclick="saveStoreSettings()" class="w-full bg-rose-800 hover:bg-rose-900 text-white font-bold py-3 rounded-xl shadow transition">Save All Settings</button>
+
+                    <!-- Firebase Firestore Rules Helper Box -->
+                    <div class="bg-amber-50 border border-amber-200 p-3.5 rounded-xl space-y-2 mt-4">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-amber-900"><i class="fas fa-shield-alt mr-1"></i> Firebase Firestore Rules (1-Step Live Save Setup)</span>
+                            <button type="button" onclick="copyFirestoreRules()" class="bg-amber-800 text-white px-2.5 py-1 rounded-lg text-[11px] font-semibold hover:bg-amber-900">Copy Rules</button>
+                        </div>
+                        <p class="text-[11px] text-amber-800">Firebase Console → Firestore Database → Rules tab mein jaakar ye rules paste karke <b>Publish</b> karein:</p>
+                        <pre id="firestore-rules-code" class="bg-gray-900 text-green-400 p-2.5 rounded-lg text-[10px] overflow-x-auto select-all">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /store_products/{docId} {
+      allow read, write: if true;
+    }
+    match /store_config/{docId} {
+      allow read, write: if true;
+    }
+  }
+}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed top-4 right-4 z-50 transform translate-x-full opacity-0 transition-all duration-300 bg-gray-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+        <i id="toast-icon" class="fas fa-check-circle text-green-400"></i>
+        <span id="toast-msg">Done!</span>
+    </div>
+
+    <!-- Firebase SDK & Application Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Your Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCTKAukrYAOqJ9VuRbgB1vwx0dTh4shuRk",
+            authDomain: "saariweb10.firebaseapp.com",
+            projectId: "saariweb10",
+            storageBucket: "saariweb10.firebasestorage.app",
+            messagingSenderId: "636283694417",
+            appId: "1:636283694417:web:099d2ccc6a9bf442537770"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const productsCol = collection(db, 'store_products');
+        const settingsDoc = doc(db, 'store_config', 'main');
+
+        // Real Saree & Bangle Photo Sets (Swipeable Multi-Photo Galleries)
+        const sareeImgs = [
+            ['https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80'],
+            ['https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=600&q=80'],
+            ['https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80'],
+            ['https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80'],
+            ['https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80']
+        ];
+
+        const bangleImgs = [
+            ['https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80'],
+            ['https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=600&q=80'],
+            ['https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=600&q=80'],
+            ['https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80'],
+            ['https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=600&q=80']
+        ];
+
+        // Pre-loaded 20 Real Sarees & 20 Real Bangles Catalog
+        const defaultCatalog = [
+            // 20 SAREES
+            { id: 'def-s1', title: 'Royal Banarasi Katan Silk Saree', category: 'Saree', price: 1499, mrp: 2999, desc: 'Pure woven zari border Banarasi silk saree with rich pallu & unstitched blouse piece.', images: sareeImgs[0] },
+            { id: 'def-s2', title: 'Kanjivaram Gold Zari Bridal Saree', category: 'Saree', price: 1899, mrp: 3599, desc: 'Traditional South Indian Kanjivaram weave with temple border and contrast blouse.', images: sareeImgs[1] },
+            { id: 'def-s3', title: 'Floral Digital Print Georgette Saree', category: 'Saree', price: 799, mrp: 1599, desc: 'Lightweight breathable georgette saree with delicate satin border for daily & office wear.', images: sareeImgs[2] },
+            { id: 'def-s4', title: 'Emerald Green Paithani Silk Saree', category: 'Saree', price: 1699, mrp: 3299, desc: 'Authentic peacock motif Paithani pallu with lustrous silk finish.', images: sareeImgs[3] },
+            { id: 'def-s5', title: 'Bandhani Leheriya Festive Saree', category: 'Saree', price: 899, mrp: 1799, desc: 'Rajasthani tie-dye Bandhani print with gota patti lace border.', images: sareeImgs[4] },
+            { id: 'def-s6', title: 'Pastel Organza Handwork Saree', category: 'Saree', price: 1199, mrp: 2499, desc: 'Sheer soft organza with pearl and thread embroidery on scalloped edges.', images: sareeImgs[0] },
+            { id: 'def-s7', title: 'Jimmy Choo Shimmer Party Saree', category: 'Saree', price: 1399, mrp: 2799, desc: 'Trending metallic shimmer fabric with stone-studded designer border.', images: sareeImgs[1] },
+            { id: 'def-s8', title: 'Chanderi Cotton Linen Handloom Saree', category: 'Saree', price: 949, mrp: 1899, desc: 'Soft handloom Chanderi cotton-linen blend with silver zari stripes.', images: sareeImgs[2] },
+            { id: 'def-s9', title: 'Mysore Crepe Silk Classic Saree', category: 'Saree', price: 1299, mrp: 2599, desc: 'Smooth draping Mysore silk saree with minimalist gold kasavu border.', images: sareeImgs[3] },
+            { id: 'def-s10', title: 'Sequence Work Bollywood Saree', category: 'Saree', price: 1599, mrp: 3199, desc: 'All-over micro sequence work on georgette base with velvet designer blouse.', images: sareeImgs[4] },
+            { id: 'def-s11', title: 'Patola Double Ikat Art Silk Saree', category: 'Saree', price: 1349, mrp: 2699, desc: 'Vibrant Gujarati Patola geometric weave with rich tassel pallu.', images: sareeImgs[0] },
+            { id: 'def-s12', title: 'Soft Dola Silk Kalamkari Saree', category: 'Saree', price: 1099, mrp: 2199, desc: 'Traditional Kalamkari floral print on buttery soft Dola silk.', images: sareeImgs[1] },
+            { id: 'def-s13', title: 'Tussar Silk Madhubani Print Saree', category: 'Saree', price: 1249, mrp: 2499, desc: 'Earthy Tussar silk texture featuring heritage Madhubani art.', images: sareeImgs[2] },
+            { id: 'def-s14', title: 'Ruffle Ready-to-Wear Lycra Saree', category: 'Saree', price: 999, mrp: 1999, desc: 'Pre-stitched 1-minute drape ruffle saree with sequin belt.', images: sareeImgs[3] },
+            { id: 'def-s15', title: 'Kanjeevaram Soft Lichi Silk Saree', category: 'Saree', price: 1149, mrp: 2299, desc: 'Ultra-soft Lichi silk with intricate copper zari motifs.', images: sareeImgs[4] },
+            { id: 'def-s16', title: 'Chiffon Brasso Lightweight Saree', category: 'Saree', price: 699, mrp: 1399, desc: 'Easy-breezy chiffon brasso self-design saree for all-day comfort.', images: sareeImgs[0] },
+            { id: 'def-s17', title: 'Mirror Work Gujarati Bridal Saree', category: 'Saree', price: 1749, mrp: 3499, desc: 'Real mirror & thread embroidery border on heavy georgette.', images: sareeImgs[1] },
+            { id: 'def-s18', title: 'Maheshwari Handloom Zari Saree', category: 'Saree', price: 1049, mrp: 2099, desc: 'Classic Maheshwari silk-cotton with reversible bugdi border.', images: sareeImgs[2] },
+            { id: 'def-s19', title: 'Ombre Satin Silk Cocktail Saree', category: 'Saree', price: 1199, mrp: 2399, desc: 'Dual-tone shaded satin silk with crystal piping border.', images: sareeImgs[3] },
+            { id: 'def-s20', title: 'Pashmina Winter Shawl-Border Saree', category: 'Saree', price: 1449, mrp: 2899, desc: 'Warm Kashmiri Pashmina weave saree with intricate paisley pallu.', images: sareeImgs[4] },
+
+            // 20 BANGLES
+            { id: 'def-b1', title: 'Bridal Velvet & Kundan Chuda Set', category: 'Bangles', price: 599, mrp: 1199, desc: 'Complete bridal bangle set with micro-velvet bangles and Kundan kadas (Sizes 2.4, 2.6, 2.8).', images: bangleImgs[0] },
+            { id: 'def-b2', title: 'Antique Gold Plated Temple Kadas (Pair)', category: 'Bangles', price: 499, mrp: 999, desc: 'Matte gold finish Laxmi coin & floral carved screw-openable kadas.', images: bangleImgs[1] },
+            { id: 'def-b3', title: 'Jaipuri Lac Meenakari Bangle Set (Set of 6)', category: 'Bangles', price: 399, mrp: 799, desc: 'Handcrafted Rajasthani lac bangles with colorful enamel meenakari & stones.', images: bangleImgs[2] },
+            { id: 'def-b4', title: 'American Diamond Rose-Gold Bangles (Set of 4)', category: 'Bangles', price: 649, mrp: 1299, desc: 'Sparkling CZ American diamond studded sleek rose-gold plated bangles.', images: bangleImgs[3] },
+            { id: 'def-b5', title: 'Firozabad Raindrop Glass Bangles (24 Pcs)', category: 'Bangles', price: 249, mrp: 499, desc: 'Classic glossy raindrop texture glass bangles in festive multi-shades.', images: bangleImgs[4] },
+            { id: 'def-b6', title: 'Rajwadi Pearl & Polki Bridal Kangan (Set of 4)', category: 'Bangles', price: 749, mrp: 1499, desc: 'Royal Rajwadi finish bangles adorned with freshwater pearls & uncut polki.', images: bangleImgs[0] },
+            { id: 'def-b7', title: 'Oxidized Silver Boho Ghungroo Bangles (Set of 6)', category: 'Bangles', price: 349, mrp: 699, desc: 'German silver oxidized bangles with tiny musical ghungroo charms.', images: bangleImgs[1] },
+            { id: 'def-b8', title: 'Silk Thread Handmade Zardosi Bangles (Set of 8)', category: 'Bangles', price: 449, mrp: 899, desc: 'Custom hand-wrapped resham silk thread bangles with zardosi beadwork.', images: bangleImgs[2] },
+            { id: 'def-b9', title: 'Ruby & Emerald Kemp Stone South Bangles', category: 'Bangles', price: 699, mrp: 1399, desc: 'Traditional South Indian red & green Kemp stone gold-plated kadas.', images: bangleImgs[3] },
+            { id: 'def-b10', title: 'Punjabi Seep Bridal Chooda with Kalire', category: 'Bangles', price: 899, mrp: 1799, desc: 'Traditional maroon & ivory seep chooda set with stone-studded patla.', images: bangleImgs[4] },
+            { id: 'def-b11', title: 'Daily Wear 1-Gram Gold Forming Bangles (Set of 4)', category: 'Bangles', price: 549, mrp: 1099, desc: 'Long-lasting micro gold-plated CNC cut bangles for everyday elegance.', images: bangleImgs[0] },
+            { id: 'def-b12', title: 'Mirror Work Navratri Banjara Kada Set', category: 'Bangles', price: 379, mrp: 759, desc: 'Colorful thread & real mirror work kadas perfect for Garba & festive wear.', images: bangleImgs[1] },
+            { id: 'def-b13', title: 'Navratna Nine-Gemstone Gold Plated Bangles', category: 'Bangles', price: 629, mrp: 1259, desc: 'Auspicious 9-color Navratna stones set in antique gold finish.', images: bangleImgs[2] },
+            { id: 'def-b14', title: 'Hyderabadi Pearl & Jadau Nizami Set', category: 'Bangles', price: 799, mrp: 1599, desc: 'Nizami style Jadau kadas paired with lustrous pearl-lined bangles.', images: bangleImgs[3] },
+            { id: 'def-b15', title: 'Minimalist Evil-Eye & Crystal Charm Bracelet Bangle', category: 'Bangles', price: 299, mrp: 599, desc: 'Modern openable cuff bangle with blue evil-eye charm and solitaire crystals.', images: bangleImgs[4] },
+            { id: 'def-b16', title: 'Gota Patti Floral Haldi & Mehndi Bangles (Set of 8)', category: 'Bangles', price: 329, mrp: 659, desc: 'Yellow & green gota flower bangles specially crafted for Haldi & Mehndi.', images: bangleImgs[0] },
+            { id: 'def-b17', title: 'Peacock Motif Enamel Brass Kadas (Pair)', category: 'Bangles', price: 479, mrp: 959, desc: 'Intricate dancing peacock design on durable brass base with gold polish.', images: bangleImgs[1] },
+            { id: 'def-b18', title: 'Pastel Matte Velvet & Zari Bangle Box (36 Pcs)', category: 'Bangles', price: 429, mrp: 859, desc: 'Mix-and-match pastel pink, peach & mint velvet bangles with stone spacers.', images: bangleImgs[2] },
+            { id: 'def-b19', title: 'Marathi Tode Traditional Gold-Plated Bangles (Pair)', category: 'Bangles', price: 579, mrp: 1159, desc: 'Authentic Maharashtrian embossed Tode kadas for Nauvari & Paithani sarees.', images: bangleImgs[3] },
+            { id: 'def-b20', title: 'Crystal Zircon Bridal Latkan Bangles (Set of 4)', category: 'Bangles', price: 679, mrp: 1359, desc: 'Hanging pearl & zircon latkan drops attached to shimmering party bangles.', images: bangleImgs[4] }
+        ];
+
+        // App State
+        let allProducts = [];
+        let currentCategory = 'All';
+        let cart = [];
+        let uploadedCompressedImages = [];
+        let storeSettings = {
+            title: "SUDATHI STYLE",
+            theme: "rose",
+            topbar: "✨ Free Shipping on Prepaid Orders | Direct From Surat & Jaipur ✨",
+            desc: "Discover authentic Banarasi, Kanjivaram, Georgette Sarees and handcrafted Bridal Bangles at wholesale prices. Swipe product photos to view every detail!",
+            wa: "919876543210",
+            phone: "+919876543210",
+            email: "support@sudathistyle.com",
+            insta: "https://instagram.com",
+            address: "Ring Road, Textile Market, Surat, Gujarat",
+            footer: "Your trusted destination for premium ethnic sarees and traditional bangles delivered across India.",
+            policy: "1. Privacy: We respect your privacy and only use your delivery details to process and ship your order.\n2. Returns & Exchange: 7-day easy exchange on damaged or wrong items with an unboxing video.\n3. Shipping: Orders are dispatched within 24-48 hours.",
+            showAddressForm: true,
+            enableCOD: true,
+            showFloatWA: true,
+            showFloatCall: true
+        };
+
+        // Toast Helper
+        window.showToast = (msg, isError = false) => {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-msg').textContent = msg;
+            icon.className = isError ? 'fas fa-exclamation-circle text-red-400' : 'fas fa-check-circle text-green-400';
+            toast.classList.remove('translate-x-full', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-x-full', 'opacity-0'), 3000);
+        };
+
+        // Theme Palette Map
+        const themes = {
+            rose: { bg: 'bg-rose-800', hover: 'hover:bg-rose-900', text: 'text-rose-800', lightBg: 'bg-rose-50', grad: 'from-rose-900 via-rose-800 to-pink-800' },
+            emerald: { bg: 'bg-emerald-800', hover: 'hover:bg-emerald-900', text: 'text-emerald-800', lightBg: 'bg-emerald-50', grad: 'from-emerald-900 via-emerald-800 to-teal-800' },
+            purple: { bg: 'bg-purple-800', hover: 'hover:bg-purple-900', text: 'text-purple-800', lightBg: 'bg-purple-50', grad: 'from-purple-900 via-purple-800 to-indigo-800' },
+            amber: { bg: 'bg-amber-800', hover: 'hover:bg-amber-900', text: 'text-amber-800', lightBg: 'bg-amber-50', grad: 'from-amber-900 via-amber-800 to-orange-800' }
+        };
+
+        function applySettingsToUI() {
+            const s = storeSettings;
+            const t = themes[s.theme] || themes.rose;
+
+            document.getElementById('site-title').textContent = s.title;
+            document.getElementById('site-title').className = `font-serif-display text-2xl font-bold ${t.text} tracking-tight`;
+            document.getElementById('footer-brand').textContent = s.title;
+            document.getElementById('top-bar').textContent = s.topbar;
+            document.getElementById('top-bar').className = `${t.bg} text-white text-xs py-2 px-3 text-center font-medium tracking-wide`;
+            document.getElementById('hero-banner').className = `bg-gradient-to-r ${t.grad} rounded-2xl p-6 text-white shadow-md relative overflow-hidden`;
+            document.getElementById('site-desc').textContent = s.desc;
+            document.getElementById('footer-text').textContent = s.footer;
+            document.getElementById('footer-address').textContent = s.address;
+            document.getElementById('footer-phone').textContent = s.phone;
+            document.getElementById('footer-email').textContent = s.email;
+            document.getElementById('footer-insta').href = s.insta || '#';
+            document.getElementById('policy-content').textContent = s.policy;
+
+            document.getElementById('float-wa').href = `https://wa.me/${(s.wa || '').replace(/[^0-9]/g, '')}`;
+            document.getElementById('float-call').href = `tel:${s.phone}`;
+            document.getElementById('float-wa').style.display = s.showFloatWA ? 'flex' : 'none';
+            document.getElementById('float-call').style.display = s.showFloatCall ? 'flex' : 'none';
+
+            document.getElementById('customer-form-box').style.display = s.showAddressForm ? 'block' : 'none';
+            document.getElementById('cod-box').style.display = s.enableCOD ? 'flex' : 'none';
+
+            // Sync Admin Inputs
+            document.getElementById('set-title').value = s.title || '';
+            document.getElementById('set-theme').value = s.theme || 'rose';
+            document.getElementById('set-topbar').value = s.topbar || '';
+            document.getElementById('set-desc').value = s.desc || '';
+            document.getElementById('set-wa').value = s.wa || '';
+            document.getElementById('set-phone').value = s.phone || '';
+            document.getElementById('set-email').value = s.email || '';
+            document.getElementById('set-insta').value = s.insta || '';
+            document.getElementById('set-address').value = s.address || '';
+            document.getElementById('set-footer').value = s.footer || '';
+            document.getElementById('set-policy').value = s.policy || '';
+            document.getElementById('tog-address').checked = !!s.showAddressForm;
+            document.getElementById('tog-cod').checked = !!s.enableCOD;
+            document.getElementById('tog-wa').checked = !!s.showFloatWA;
+            document.getElementById('tog-call').checked = !!s.showFloatCall;
+
+            updateCategoryTabStyles();
+        }
+
+        function updateCategoryTabStyles() {
+            const t = themes[storeSettings.theme] || themes.rose;
+            ['All', 'Saree', 'Bangles'].forEach(cat => {
+                const btn = document.getElementById(`tab-${cat}`);
+                if (!btn) return;
+                if (cat === currentCategory) {
+                    btn.className = `cat-tab active px-4 py-1.5 rounded-full text-xs font-semibold ${t.bg} text-white whitespace-nowrap transition`;
+                } else {
+                    btn.className = `cat-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 whitespace-nowrap transition`;
+                }
+            });
+        }
+
+        // Category Filter
+        window.filterCategory = (cat) => {
+            currentCategory = cat;
+            document.getElementById('collection-heading').textContent = cat === 'All' ? 'All Collection' : (cat === 'Saree' ? 'Sarees Collection' : 'Bangles Collection');
+            updateCategoryTabStyles();
+            renderProducts();
+        };
+
+        // Render Storefront Product Grid with Swipeable Photo Slider on Cards
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const filtered = currentCategory === 'All' ? allProducts : allProducts.filter(p => p.category === currentCategory);
+            document.getElementById('product-count').textContent = `${filtered.length} Items`;
+
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-400 text-sm">No products found in this category.</div>`;
+                return;
+            }
+
+            const t = themes[storeSettings.theme] || themes.rose;
+            grid.innerHTML = filtered.map(p => {
+                const imgs = (p.images && p.images.length) ? p.images : ['https://placehold.co/450x600/881337/fff1f2?text=Product'];
+                const discount = p.mrp && p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+
+                return `
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col group hover:shadow-md transition">
+                    <div class="relative aspect-[3/4] bg-gray-100 overflow-hidden">
+                        <div onclick="openProductModal('${p.id}')" class="flex overflow-x-auto snap-x-mandatory no-scrollbar w-full h-full cursor-pointer">
+                            ${imgs.map(img => `
+                                <img src="${img}" alt="${p.title}" loading="lazy" onerror="this.src='https://placehold.co/450x600/fce7f3/9f1239?text=Image'" class="w-full h-full object-cover flex-shrink-0 snap-center">
+                            `).join('')}
+                        </div>
+                        ${discount > 0 ? `<span class="absolute top-2 left-2 bg-green-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">${discount}% OFF</span>` : ''}
+                        ${imgs.length > 1 ? `<span class="absolute bottom-2 right-2 bg-black/55 text-white text-[10px] px-2 py-0.5 rounded-full"><i class="fas fa-images mr-1"></i>${imgs.length}</span>` : ''}
+                    </div>
+                    <div class="p-3 flex-1 flex flex-col justify-between">
+                        <div onclick="openProductModal('${p.id}')" class="cursor-pointer">
+                            <span class="text-[10px] font-semibold uppercase tracking-wider text-gray-400">${p.category}</span>
+                            <h3 class="text-xs sm:text-sm font-semibold text-gray-900 line-clamp-2 mt-0.5 leading-snug">${p.title}</h3>
+                        </div>
+                        <div class="mt-2.5">
+                            <div class="flex items-baseline gap-1.5 mb-2">
+                                <span class="text-sm sm:text-base font-bold ${t.text}">₹${p.price}</span>
+                                ${p.mrp ? `<span class="text-[11px] text-gray-400 line-through">₹${p.mrp}</span>` : ''}
+                            </div>
+                            <button onclick="addToCart('${p.id}')" class="w-full ${t.bg} ${t.hover} text-white text-xs font-semibold py-2 rounded-xl transition active:scale-95">
+                                <i class="fas fa-cart-plus mr-1"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // Product Quick View & Photo Swipe Modal
+        window.openProductModal = (id) => {
+            const p = allProducts.find(item => item.id === id);
+            if (!p) return;
+            const imgs = (p.images && p.images.length) ? p.images : ['https://placehold.co/450x600/881337/fff1f2?text=Product'];
+
+            document.getElementById('modal-cat').textContent = p.category;
+            document.getElementById('modal-title').textContent = p.title;
+            document.getElementById('modal-price').textContent = `₹${p.price}`;
+            document.getElementById('modal-mrp').textContent = p.mrp ? `₹${p.mrp}` : '';
+            document.getElementById('modal-desc').textContent = p.desc || 'Premium quality handcrafted ethnic collection.';
+
+            const slider = document.getElementById('modal-slider');
+            slider.innerHTML = imgs.map(src => `<img src="${src}" onerror="this.src='https://placehold.co/450x600/fce7f3/9f1239?text=Image'" class="w-full h-full object-cover flex-shrink-0 snap-center">`).join('');
+
+            const dots = document.getElementById('slider-dots');
+            dots.innerHTML = imgs.length > 1 ? imgs.map((_, idx) => `<span class="w-2 h-2 rounded-full ${idx === 0 ? 'bg-white' : 'bg-white/50'}"></span>`).join('') : '';
+
+            document.getElementById('modal-add-btn').onclick = () => {
+                addToCart(p.id);
+                closeProductModal();
+            };
+
+            document.getElementById('product-modal').classList.remove('hidden');
+        };
+
+        window.closeProductModal = () => document.getElementById('product-modal').classList.add('hidden');
+
+        // Shopping Cart Functions
+        window.toggleCart = () => document.getElementById('cart-drawer').classList.toggle('hidden');
+
+        window.addToCart = (id) => {
+            const p = allProducts.find(item => item.id === id);
+            if (!p) return;
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: p.id, title: p.title, price: p.price, image: (p.images && p.images[0]) || '', qty: 1 });
+            }
+            updateCartUI();
+            showToast("Added to Cart!");
+        };
+
+        window.updateCartQty = (id, delta) => {
+            const idx = cart.findIndex(item => item.id === id);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            updateCartUI();
+        };
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            const totalAmt = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            document.getElementById('cart-badge').textContent = totalQty;
+            document.getElementById('cart-total').textContent = `₹${totalAmt}`;
+
+            const container = document.getElementById('cart-items');
+            if (!cart.length) {
+                container.innerHTML = `<div class="text-center py-12 text-gray-400 text-xs">Your cart is empty. Add Sarees or Bangles to order!</div>`;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-3 bg-gray-50 p-2.5 rounded-xl border">
+                    <img src="${item.image}" onerror="this.src='https://placehold.co/100x120/fce7f3/9f1239?text=Item'" class="w-14 h-16 object-cover rounded-lg">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-xs font-semibold text-gray-900 truncate">${item.title}</h4>
+                        <p class="text-xs font-bold text-rose-800 mt-0.5">₹${item.price} × ${item.qty}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="updateCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white border text-gray-700 font-bold">-</button>
+                        <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                        <button onclick="updateCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-white border text-gray-700 font-bold">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // WhatsApp Checkout
+        window.checkoutWhatsApp = () => {
+            if (!cart.length) return showToast("Your cart is empty!", true);
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const addr = document.getElementById('cust-address').value.trim();
+
+            if (storeSettings.showAddressForm && (!name || !phone || !addr)) {
+                return showToast("Please fill Name, Phone & Address!", true);
+            }
+
+            const payRadio = document.querySelector('input[name="paymode"]:checked');
+            const payMode = storeSettings.enableCOD && payRadio ? payRadio.value : 'Prepaid / Online';
+            const totalAmt = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+            let msg = `*New Order - ${storeSettings.title}*\n\n`;
+            cart.forEach((item, i) => {
+                msg += `${i + 1}. ${item.title} (x${item.qty}) - ₹${item.price * item.qty}\n`;
+            });
+            msg += `\n*Total Amount:* ₹${totalAmt}\n*Payment:* ${payMode}\n`;
+
+            if (storeSettings.showAddressForm) {
+                msg += `\n*Customer Details:*\nName: ${name}\nPhone: ${phone}\nAddress: ${addr}`;
+            }
+
+            const waNumber = (storeSettings.wa || '919876543210').replace(/[^0-9]/g, '');
+            window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+        };
+
+        // Policy Modal
+        window.openPolicyModal = () => document.getElementById('policy-modal').classList.remove('hidden');
+        window.closePolicyModal = () => document.getElementById('policy-modal').classList.add('hidden');
+
+        // Secret Admin Gate & Auth (ID: admin 123 | Pass: afr@1010)
+        let isAdminAuthenticated = sessionStorage.getItem('store_admin_logged') === 'true';
+
+        function syncAdminUI() {
+            if (isAdminAuthenticated) {
+                document.getElementById('admin-login-view').classList.add('hidden');
+                document.getElementById('admin-dashboard-view').classList.remove('hidden');
+            } else {
+                document.getElementById('admin-login-view').classList.remove('hidden');
+                document.getElementById('admin-dashboard-view').classList.add('hidden');
+            }
+        }
+
+        window.openAdminGate = () => {
+            syncAdminUI();
+            document.getElementById('admin-modal').classList.remove('hidden');
+        };
+        window.closeAdminModal = () => document.getElementById('admin-modal').classList.add('hidden');
+
+        window.loginAdmin = () => {
+            const adminId = document.getElementById('admin-email').value.trim().toLowerCase();
+            const pass = document.getElementById('admin-pass').value.trim();
+
+            if ((adminId === 'admin 123' || adminId === 'admin123') && pass === 'afr@1010') {
+                isAdminAuthenticated = true;
+                sessionStorage.setItem('store_admin_logged', 'true');
+                syncAdminUI();
+                showToast("Welcome Back, Admin!");
+            } else {
+                showToast("Wrong Admin ID or Password!", true);
+            }
+        };
+
+        window.logoutAdmin = () => {
+            isAdminAuthenticated = false;
+            sessionStorage.removeItem('store_admin_logged');
+            syncAdminUI();
+            showToast("Logged out");
+        };
+
+        window.copyFirestoreRules = () => {
+            const text = document.getElementById('firestore-rules-code').textContent;
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast("Firestore Rules Copied!");
+        };
+
+        window.switchAdminTab = (tab) => {
+            document.getElementById('aview-products').classList.toggle('hidden', tab !== 'products');
+            document.getElementById('aview-settings').classList.toggle('hidden', tab !== 'settings');
+            document.getElementById('atab-products').className = tab === 'products' ? 'flex-1 py-3 border-b-2 border-rose-800 text-rose-800' : 'flex-1 py-3 text-gray-500';
+            document.getElementById('atab-settings').className = tab === 'settings' ? 'flex-1 py-3 border-b-2 border-rose-800 text-rose-800' : 'flex-1 py-3 text-gray-500';
+        };
+
+        // Client-Side Image Compression (Prevents Storage Bloat)
+        window.handleImageUpload = (event) => {
+            const files = Array.from(event.target.files).slice(0, 4);
+            if (!files.length) return;
+            document.getElementById('upload-status').textContent = 'Compressing...';
+            uploadedCompressedImages = [];
+
+            let processed = 0;
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        const maxW = 550;
+                        const scale = Math.min(1, maxW / img.width);
+                        canvas.width = img.width * scale;
+                        canvas.height = img.height * scale;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.65);
+                        uploadedCompressedImages.push(compressedDataUrl);
+                        processed++;
+                        if (processed === files.length) {
+                            document.getElementById('upload-status').textContent = `${processed} photo(s) ready!`;
+                            renderPreviewStrip();
+                        }
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        };
+
+        function renderPreviewStrip() {
+            const strip = document.getElementById('preview-strip');
+            strip.innerHTML = uploadedCompressedImages.map(src => `<img src="${src}" class="w-12 h-14 object-cover rounded border">`).join('');
+        }
+
+        // Add or Update Product in Firestore
+        document.getElementById('product-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!isAdminAuthenticated) return showToast("Login required", true);
+
+            const editId = document.getElementById('edit-prod-id').value;
+            const urlList = document.getElementById('p-urls').value.split(',').map(u => u.trim()).filter(Boolean);
+            const combinedImages = [...urlList, ...uploadedCompressedImages];
+
+            const payload = {
+                title: document.getElementById('p-title').value.trim(),
+                category: document.getElementById('p-cat').value,
+                price: Number(document.getElementById('p-price').value),
+                mrp: Number(document.getElementById('p-mrp').value) || null,
+                desc: document.getElementById('p-desc').value.trim(),
+                images: combinedImages.length ? combinedImages : ['https://placehold.co/450x600/881337/fff1f2?text=New+Arrival'],
+                updatedAt: Date.now()
+            };
+
+            try {
+                if (editId && !editId.startsWith('def-')) {
+                    await updateDoc(doc(db, 'store_products', editId), payload);
+                    showToast("Product Updated!");
+                } else {
+                    payload.createdAt = Date.now();
+                    await addDoc(productsCol, payload);
+                    if (editId && editId.startsWith('def-')) {
+                        const hidden = [...(storeSettings.hiddenDefaults || []), editId];
+                        await setDoc(settingsDoc, { ...storeSettings, hiddenDefaults: hidden });
+                    }
+                    showToast("Product Added!");
+                }
+                resetProductForm();
+            } catch (err) {
+                showToast("Firebase Rules/Auth check karein!", true);
+            }
+        });
+
+        function renderAdminProducts() {
+            const list = document.getElementById('admin-prod-list');
+            list.innerHTML = allProducts.map(p => `
+                <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border text-xs">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <img src="${(p.images && p.images[0]) || ''}" onerror="this.src='https://placehold.co/80x100/fce7f3/9f1239?text=Img'" class="w-10 h-12 object-cover rounded">
+                        <div class="truncate">
+                            <p class="font-bold text-gray-900 truncate">${p.title}</p>
+                            <p class="text-gray-500">${p.category} • ₹${p.price}</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-1.5 flex-shrink-0">
+                        <button onclick="editProduct('${p.id}')" class="px-2.5 py-1.5 bg-blue-50 text-blue-700 rounded-lg font-medium"><i class="fas fa-edit"></i></button>
+                        <button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1.5 bg-red-50 text-red-700 rounded-lg font-medium"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.editProduct = (id) => {
+            const p = allProducts.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('edit-prod-id').value = p.id;
+            document.getElementById('p-title').value = p.title;
+            document.getElementById('p-cat').value = p.category;
+            document.getElementById('p-price').value = p.price;
+            document.getElementById('p-mrp').value = p.mrp || '';
+            document.getElementById('p-desc').value = p.desc || '';
+            const urls = (p.images || []).filter(u => !u.startsWith('data:'));
+            uploadedCompressedImages = (p.images || []).filter(u => u.startsWith('data:'));
+            document.getElementById('p-urls').value = urls.join(', ');
+            renderPreviewStrip();
+            document.getElementById('form-heading').textContent = 'Edit Product';
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+            document.getElementById('aview-products').scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.resetProductForm = () => {
+            document.getElementById('product-form').reset();
+            document.getElementById('edit-prod-id').value = '';
+            uploadedCompressedImages = [];
+            renderPreviewStrip();
+            document.getElementById('upload-status').textContent = 'Max 4 photos';
+            document.getElementById('form-heading').textContent = 'Add New Product';
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+        };
+
+        window.deleteProduct = async (id) => {
+            if (!isAdminAuthenticated) return;
+            try {
+                if (id.startsWith('def-')) {
+                    const hidden = [...(storeSettings.hiddenDefaults || []), id];
+                    await setDoc(settingsDoc, { ...storeSettings, hiddenDefaults: hidden });
+                } else {
+                    await deleteDoc(doc(db, 'store_products', id));
+                }
+                showToast("Product Deleted");
+            } catch (err) {
+                showToast("Firebase Rules check karein!", true);
+            }
+        };
+
+        // Save Store Settings to Firestore
+        window.saveStoreSettings = async () => {
+            if (!isAdminAuthenticated) return showToast("Login required", true);
+            const updated = {
+                ...storeSettings,
+                title: document.getElementById('set-title').value.trim() || "SUDATHI STYLE",
+                theme: document.getElementById('set-theme').value,
+                topbar: document.getElementById('set-topbar').value.trim(),
+                desc: document.getElementById('set-desc').value.trim(),
+                wa: document.getElementById('set-wa').value.trim(),
+                phone: document.getElementById('set-phone').value.trim(),
+                email: document.getElementById('set-email').value.trim(),
+                insta: document.getElementById('set-insta').value.trim(),
+                address: document.getElementById('set-address').value.trim(),
+                footer: document.getElementById('set-footer').value.trim(),
+                policy: document.getElementById('set-policy').value.trim(),
+                showAddressForm: document.getElementById('tog-address').checked,
+                enableCOD: document.getElementById('tog-cod').checked,
+                showFloatWA: document.getElementById('tog-wa').checked,
+                showFloatCall: document.getElementById('tog-call').checked
+            };
+            try {
+                await setDoc(settingsDoc, updated);
+                storeSettings = updated;
+                applySettingsToUI();
+                showToast("Store Settings Saved!");
+            } catch (err) {
+                showToast("Firebase Rules/Auth check karein!", true);
+            }
+        };
+
+        // Listen to Settings in Real Time
+        onSnapshot(settingsDoc, (snap) => {
+            if (snap.exists()) {
+                storeSettings = { ...storeSettings, ...snap.data() };
+            }
+            applySettingsToUI();
+            renderProducts();
+            renderAdminProducts();
+        }, () => {
+            applySettingsToUI();
+        });
+
+        // Real-time Products Listener (Merges Firebase products with pre-loaded 20 Sarees & 20 Bangles)
+        onSnapshot(productsCol, (snapshot) => {
+            const dbProducts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+            dbProducts.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            const hiddenDefaults = storeSettings.hiddenDefaults || [];
+            const activeDefaults = defaultCatalog.filter(d => !hiddenDefaults.includes(d.id));
+            allProducts = [...dbProducts, ...activeDefaults];
+            renderProducts();
+            renderAdminProducts();
+        }, (err) => {
+            console.error("Products sync error:", err);
+            allProducts = [...defaultCatalog];
+            renderProducts();
+            renderAdminProducts();
+        });
+
+        // Initial Immediate Render
+        allProducts = [...defaultCatalog];
+        applySettingsToUI();
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
